@@ -104,12 +104,12 @@ CREATE TABLE t_config (
 -- 初始化数据
 -- =============================================================
 
--- 初始密码均为 123456（MD5：e10adc3949ba59abbe56e057f20f883e）
+-- 初始密码均为 123456（MD5(固定盐 + 123456)，与 com.store.util.MD5Util 一致）
 INSERT INTO t_user (id, username, password, role, name, phone, status) VALUES
-(1, 'admin',   'e10adc3949ba59abbe56e057f20f883e', 'admin',   '系统管理员', '13800000000', 1),
-(2, 'manager', 'e10adc3949ba59abbe56e057f20f883e', 'manager', '王店长',     '13800000001', 1),
-(3, 'cashier', 'e10adc3949ba59abbe56e057f20f883e', 'cashier', '李收银',     '13800000002', 1),
-(4, 'cashier2','e10adc3949ba59abbe56e057f20f883e', 'cashier', '张收银',     '13800000003', 0);
+(1, 'admin',   '057f1466e9baf22464645bc4a666ac6f', 'admin',   '系统管理员', '13800000000', 1),
+(2, 'manager', '057f1466e9baf22464645bc4a666ac6f', 'manager', '王店长',     '13800000001', 1),
+(3, 'cashier', '057f1466e9baf22464645bc4a666ac6f', 'cashier', '李收银',     '13800000002', 1),
+(4, 'cashier2','057f1466e9baf22464645bc4a666ac6f', 'cashier', '张收银',     '13800000003', 0);
 
 INSERT INTO t_goods (id, name, category, unit, price, cost_price, stock_num, warn_num, remark) VALUES
 (1, '可口可乐 330ml',   '饮料',   '瓶', 3.50,  2.20,  48, 20, '常温陈列'),
