@@ -25,7 +25,7 @@
                        value="${empty goods ? '其他' : goods.category}">
                 <datalist id="categoryOptions">
                     <c:forEach items="${categories}" var="cat">
-                        <option value="${cat}"></option>
+                        <option value="${fn:escapeXml(cat)}"></option>
                     </c:forEach>
                 </datalist>
             </div>
@@ -59,7 +59,7 @@
                 <c:otherwise>
                     <div class="field">
                         <label>当前库存</label>
-                        <input type="text" value="${goods.stockNum} ${goods.unit}" disabled>
+                        <input type="text" value="${goods.stockNum} ${fn:escapeXml(goods.unit)}" disabled>
                         <span class="hint-text">库存不可直接修改，请使用出入库操作</span>
                     </div>
                     <div class="field">

@@ -42,7 +42,7 @@
                     <option value="">请选择商品</option>
                     <c:forEach items="${goodsList}" var="g">
                         <option value="${g.id}" data-price="${g.price}" data-stock="${g.stockNum}">
-                                ${g.name}（库存 ${g.stockNum} ${g.unit}，单价 ￥${g.price}）
+                                ${fn:escapeXml(g.name)}（库存 ${g.stockNum} ${fn:escapeXml(g.unit)}，单价 ￥${g.price}）
                         </option>
                     </c:forEach>
                 </select>

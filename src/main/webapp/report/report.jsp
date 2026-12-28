@@ -125,7 +125,7 @@
                     <tbody>
                     <c:forEach items="${report.rows}" var="row">
                         <tr>
-                            <td>${row.label}</td>
+                            <td>${fn:escapeXml(row.label)}</td>
                             <td class="num">${row.quantity}</td>
                             <td class="num money-in">￥<fmt:formatNumber value="${row.income}" pattern="#,##0.00"/></td>
                             <td class="num">${row.orderCount}</td>
@@ -156,9 +156,9 @@
                     <c:forEach items="${ledger}" var="g">
                         <c:set var="ledgerValue" value="${ledgerValue + g.stockValue}"/>
                         <tr>
-                            <td>${g.name}</td>
-                            <td>${g.category}</td>
-                            <td>${g.unit}</td>
+                            <td>${fn:escapeXml(g.name)}</td>
+                            <td>${fn:escapeXml(g.category)}</td>
+                            <td>${fn:escapeXml(g.unit)}</td>
                             <td class="num">${g.stockNum}</td>
                             <td class="num">${g.warnNum}</td>
                             <td class="num">￥<fmt:formatNumber value="${g.price}" pattern="#,##0.00"/></td>
@@ -198,7 +198,7 @@
                     <tbody>
                     <c:forEach items="${report.rows}" var="row">
                         <tr>
-                            <td>${row.label}</td>
+                            <td>${fn:escapeXml(row.label)}</td>
                             <td class="num money-in">￥<fmt:formatNumber value="${row.income}" pattern="#,##0.00"/></td>
                             <td class="num money-out">￥<fmt:formatNumber value="${row.expense}" pattern="#,##0.00"/></td>
                             <td class="num">￥<fmt:formatNumber value="${row.profit}" pattern="#,##0.00"/></td>

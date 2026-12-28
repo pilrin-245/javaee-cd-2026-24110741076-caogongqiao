@@ -21,7 +21,7 @@
             <div class="topbar-title">${empty pageTitle ? '首页' : pageTitle}</div>
             <div class="topbar-right">
                 <span class="role-badge">${me.roleName}</span>
-                <span>${me.name}</span>
+                <span>${fn:escapeXml(me.name)}</span>
                 <a href="${ctx}/profile">个人中心</a>
                 <a href="${ctx}/logout" class="text-muted" data-confirm="确认退出登录？">退出</a>
             </div>

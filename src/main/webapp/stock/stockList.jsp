@@ -22,7 +22,7 @@
             <select name="category">
                 <option value="">全部分类</option>
                 <c:forEach items="${categories}" var="cat">
-                    <option value="${cat}" ${category == cat ? 'selected' : ''}>${cat}</option>
+                    <option value="${fn:escapeXml(cat)}" ${category == cat ? 'selected' : ''}>${fn:escapeXml(cat)}</option>
                 </c:forEach>
             </select>
         </div>
@@ -56,9 +56,9 @@
             <tbody>
             <c:forEach items="${goodsList}" var="g">
                 <tr>
-                    <td>${g.name}</td>
-                    <td>${g.category}</td>
-                    <td>${g.unit}</td>
+                    <td>${fn:escapeXml(g.name)}</td>
+                    <td>${fn:escapeXml(g.category)}</td>
+                    <td>${fn:escapeXml(g.unit)}</td>
                     <td class="num">${g.stockNum}</td>
                     <td class="num">${g.warnNum}</td>
                     <td>
