@@ -1,0 +1,12 @@
+# 统一换行与二进制处理，避免 .bat 在 Windows 上被转成 LF 后无法执行
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.md  text eol=lf
+*.java text eol=lf
+*.jsp  text eol=lf
+*.jar binary
+*.war binary
+*.png binary
+*.jpg binary
+*.pptx binary
