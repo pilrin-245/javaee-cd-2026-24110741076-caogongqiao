@@ -1,6 +1,27 @@
 # 小型店铺收支记账与库存管理系统
 
+> **题目编号**：`[请按问卷星抽题记录如实填写]`
+> **题目名称**：小型店铺收支记账与库存管理系统
+> **抽题时间**：`[请按问卷星抽题记录如实填写]`
+
 基于 **JavaEE（Servlet + JSP + MySQL + MVC + Maven）** 的小型店铺管理系统，包含收支流水、商品库存、审核提醒、营业报表与三级角色权限控制。
+
+---
+
+## 0. AI 工具使用声明
+
+本项目在课程设计过程中使用了 AI 辅助工具（CodeBuddy / 豆包）：
+
+| 使用环节 | 具体用途 | 人工把关 |
+| --- | --- | --- |
+| 需求梳理 | 辅助整理业务边界、角色权限矩阵、验收标准与用例异常流程 | 教师评审意见、取舍由本人确认 |
+| 架构与设计文档 | 辅助撰写 ADR 选型比选、E-R 说明、接口清单、测试与安全自查表 | 所有内容逐条对照源码核实 |
+| 代码辅助 | 辅助生成样板 DAO/Entity、JSP 表单与单元测试骨架 | 核心事务、行锁、鉴权逻辑由本人编写并调试 |
+| 安全整改 | 辅助定位 XSS 输出点、脱敏数据库配置 | 修复后经 `mvn test` 与 HTTP 联调验证 |
+
+**未采纳的建议**：AI 曾建议改用 Spring Boot + Spring Security 重构、以及直接引入 BCrypt 替换全部密码校验；考虑到课程设计要求看清 MVC 每一层且需保证已验证业务逻辑稳定，前者未采纳（取舍见 `docs/设计/架构设计说明书.md` 的 ADR-01），后者在 `docs/安全自查表.md` 中记录为已知风险与后续改进项。
+
+每次 AI 交互的时间、目的、产出与采纳情况见 [`AI_LOG.md`](AI_LOG.md)。
 
 ---
 
@@ -46,7 +67,7 @@
 1. 用 IDEA 打开项目根目录 `StoreAccountSystem`（识别 `pom.xml`，等待 Maven 依赖导入完成）。
 2. 项目已预置 `.idea` 配置：JDK 21、语言级别 Java 11、UTF-8 编码、Web Facet（`src/main/webapp`）。
 3. `Run → Edit Configurations → + → Tomcat Server → Local`：
-   - **Application server**：`C:\Users\Administrator\Desktop\apache-tomcat-9\apache-tomcat-9.0.121`
+   - **Application server**：选择本机 Tomcat 9 安装目录（请按本机实际路径修改）
    - **HTTP port**：`8080`
 4. 切到 **Deployment** 页 → `+ → Artifact` → 选择 `StoreAccountSystem:war exploded`；
    - **Application context**：`/StoreAccountSystem`
@@ -59,8 +80,9 @@
 项目已导入过脚本，正常无需重做。需要恢复演示数据时双击 **`db-init.bat`**，或执行：
 
 ```bash
-mysql -h 127.0.0.1 -P 3306 -u root -p245478 --default-character-set=utf8mb4 < sql/store.sql
+mysql -h 127.0.0.1 -P 3306 -u root -p --default-character-set=utf8mb4 < sql/store.sql
 ```
+（执行命令后交互输入数据库密码；也可双击 `db-init.bat` 按提示输入。口令不写入脚本与仓库。）
 
 ### 测试账号（密码均为 `123456`）
 
@@ -182,14 +204,15 @@ mvn test
 
 ## 8. 配置说明
 
-`src/main/resources/db.properties`：
+`src/main/resources/db.properties`（**不纳入版本库**，请由 `db.properties.example` 复制并填写本机口令）：
 
 ```properties
 db.url=jdbc:mysql://127.0.0.1:3306/store_db?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
 db.username=root
-db.password=245478
+db.password=CHANGE_ME
 ```
 
+- 首次拉取代码后，执行 `copy src\main\resources\db.properties.example src\main\resources\db.properties` 并把 `db.password` 改为本机真实口令，再重新打包部署。
 - 数据库账号/端口不同：修改上述配置后重新打包部署。
 - 修改端口：编辑 Tomcat `conf/server.xml` 中 `Connector port="8080"`；同时调整 `run.bat` 顶部 `HTTP_PORT`（仅提示用）。
 - 修改店铺名称、默认预警阈值：登录管理员 → 系统设置。
@@ -200,7 +223,7 @@ db.password=245478
 
 | 现象 | 排查 |
 | --- | --- |
-| `mvn` 报 `JAVA_HOME is not defined correctly` | 已修正用户级 `JAVA_HOME`；命令行执行前也可 `set JAVA_HOME=C:\Program Files\Java\jdk-21.0.12.1` |
+| `mvn` 报 `JAVA_HOME is not defined correctly` | 检查用户级 `JAVA_HOME` 是否指向本机 JDK 11+；命令行执行前也可 `set JAVA_HOME=<本机 JDK 目录>` |
 | 登录页报数据库连接失败 | 确认 MySQL80 / MySQL96 服务运行；确认 `db.properties` 端口与密码；本机 3306 为 MySQL 9.6 |
 | 启动 Tomcat 报 8080 端口占用 | 先执行 `stop.bat`，或修改 `conf/server.xml` 端口 |
 | 页面中文乱码 | `web.xml` 已加 `<jsp-config>` 强制 JSP 以 UTF-8 读写；修改后必须重启 Tomcat（或重新部署）才会重新编译 JSP |

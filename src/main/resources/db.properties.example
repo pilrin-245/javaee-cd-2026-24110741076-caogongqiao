@@ -1,8 +1,10 @@
-# ===== 数据库连接配置（本机 MySQL 9.6，端口 3306）=====
+# ===== 数据库连接配置模板 =====
+# 使用方法：复制本文件为 db.properties，并按本机实际环境填写 db.password。
+# db.properties 已被 .gitignore 忽略，不会进入版本库，避免口令泄漏。
 db.driver=com.mysql.cj.jdbc.Driver
 db.url=jdbc:mysql://127.0.0.1:3306/store_db?useUnicode=true&characterEncoding=utf8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai
 db.username=root
-db.password=245478
+db.password=CHANGE_ME
 
 # ===== Druid 连接池参数 =====
 db.initialSize=2
