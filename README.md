@@ -41,7 +41,7 @@
 本机已完成并验证：
 
 - JDK 21、MySQL 9.6、Tomcat 9.0.121 均可正常工作。
-- `mvn clean package` 打包成功，8 个单元测试全部通过。
+- `mvn clean package` 打包成功，13 个测试用例全部通过（含连库业务流程、异常路径与加密工具）。
 - WAR 已部署到 Tomcat 并以 HTTP 方式完成登录、销售扣库存、超卖拦截、审核通过、驳回回滚、进货入库、用户/商品新增、系统设置、CSV 导出等联调。
 
 ---
@@ -185,10 +185,11 @@ StoreAccountSystem
 mvn test
 ```
 
-结果：`Tests run: 8, Failures: 0, Errors: 0, Skipped: 0`
+结果：`Tests run: 13, Failures: 0, Errors: 0, Skipped: 0`（BusinessFlowTest 5、ExceptionPathTest 5、MD5UtilTest 3）
 
-- `MD5UtilTest`：MD5 结果、密码匹配、空值安全。
+- `MD5UtilTest`：加盐 MD5 结果、密码匹配、空值安全。
 - `BusinessFlowTest`（连库）：销售扣减库存、超卖拦截、出库越界拦截、驳回回滚库存、待审单据审核通过；测试数据自动清理。
+- `ExceptionPathTest`：库存临界并发、非法金额与负数参数、越权访问、重复提交令牌失效等异常路径。
 
 ### 已完成的接口联调（HTTP 实测）
 
