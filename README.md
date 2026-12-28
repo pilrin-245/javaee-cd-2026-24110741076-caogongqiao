@@ -80,7 +80,7 @@
 项目已导入过脚本，正常无需重做。需要恢复演示数据时双击 **`db-init.bat`**，或执行：
 
 ```bash
-mysql -h 127.0.0.1 -P 3306 -u root -p --default-character-set=utf8mb4 < sql/store.sql
+mysql -h 127.0.0.1 -P 3306 -u root -p --default-character-set=utf8mb4 < db/store.sql
 ```
 （执行命令后交互输入数据库密码；也可双击 `db-init.bat` 按提示输入。口令不写入脚本与仓库。）
 
@@ -100,7 +100,9 @@ mysql -h 127.0.0.1 -P 3306 -u root -p --default-character-set=utf8mb4 < sql/stor
 StoreAccountSystem
 ├── pom.xml
 ├── run.bat / stop.bat / db-init.bat
-├── sql/store.sql                     # 建库建表 + 演示数据
+├── db/store.sql                      # 建库建表 + 演示数据
+├── docs/                             # 需求/设计/测试/部署/安全/答辩过程材料
+├── AI_LOG.md                         # AI 辅助使用记录
 ├── src/main/java/com/store
 │   ├── entity      User / Goods / IncomeExpense / StockRecord / StatRow / ReportResult
 │   ├── dao         BaseDao / UserDao / GoodsDao / IEDao / StockDao / ConfigDao
@@ -108,7 +110,7 @@ StoreAccountSystem
 │   ├── servlet     Login / Logout / Dashboard / User / Goods / IE / Stock / Report / Remind / Profile / Setting
 │   ├── filter      EncodingFilter（UTF-8）、LoginFilter（登录 + 角色鉴权）
 │   └── util        DBUtil（Druid + 事务）、MD5Util、DateUtil、TokenUtil、WebUtil
-├── src/main/resources/db.properties  # 数据库连接与连接池参数
+├── src/main/resources/db.properties.example  # 数据库连接模板（本地复制为 db.properties 填写口令）
 ├── src/main/webapp
 │   ├── WEB-INF/web.xml
 │   ├── common/     header / sidebar / footer / pagination

@@ -26,7 +26,7 @@ if not exist "%MYSQL_BIN%" (
 )
 
 echo Rebuilding database store_db (demo data will be restored)...
-"%MYSQL_BIN%" -h %DB_HOST% -P %DB_PORT% -u %DB_USER% -p"%DB_PASS%" --default-character-set=utf8mb4 < "%~dp0sql\store.sql"
+"%MYSQL_BIN%" -h %DB_HOST% -P %DB_PORT% -u %DB_USER% -p"%DB_PASS%" --default-character-set=utf8mb4 < "%~dp0db\store.sql"
 if errorlevel 1 (
     echo [ERROR] Import failed. Check MySQL service and credentials.
     pause
