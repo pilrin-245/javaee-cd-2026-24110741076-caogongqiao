@@ -20,7 +20,7 @@ DROP TABLE IF EXISTS t_config;
 CREATE TABLE t_user (
     id          INT          NOT NULL AUTO_INCREMENT COMMENT '主键',
     username    VARCHAR(50)  NOT NULL COMMENT '登录账号',
-    password    VARCHAR(64)  NOT NULL COMMENT 'MD5 密码',
+    password    VARCHAR(64)  NOT NULL COMMENT '加盐 MD5 密码摘要',
     role        VARCHAR(20)  NOT NULL COMMENT '角色：admin/manager/cashier',
     name        VARCHAR(50)  NOT NULL COMMENT '姓名',
     phone       VARCHAR(20)  DEFAULT NULL COMMENT '手机号',
