@@ -18,7 +18,7 @@
             <select name="goodsId">
                 <option value="">全部商品</option>
                 <c:forEach items="${goodsList}" var="g">
-                    <option value="${g.id}" ${goodsId == g.id ? 'selected' : ''}>${g.name}</option>
+                    <option value="${g.id}" ${goodsId == g.id ? 'selected' : ''}>${fn:escapeXml(g.name)}</option>
                 </c:forEach>
             </select>
         </div>
@@ -63,13 +63,13 @@
             <c:forEach items="${records}" var="r">
                 <tr>
                     <td class="text-muted"><fmt:formatDate value="${r.operateTime}" pattern="yyyy-MM-dd HH:mm"/></td>
-                    <td>${r.goodsName}</td>
+                    <td>${fn:escapeXml(r.goodsName)}</td>
                     <td><span class="tag ${r.in ? 'success' : 'danger'}">${r.inOutName}</span></td>
                     <td>${r.sourceName}</td>
                     <td class="num ${r.in ? 'money-in' : 'money-out'}">
-                        ${r.in ? '+' : '-'}${r.changeNum} ${r.goodsUnit}
+                        ${r.in ? '+' : '-'}${r.changeNum} ${fn:escapeXml(r.goodsUnit)}
                     </td>
-                    <td>${r.operatorName}</td>
+                    <td>${fn:escapeXml(r.operatorName)}</td>
                     <td class="text-muted"><c:out value="${r.remark}"/></td>
                 </tr>
             </c:forEach>

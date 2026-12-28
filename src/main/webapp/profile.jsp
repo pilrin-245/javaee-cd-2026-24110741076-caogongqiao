@@ -13,7 +13,7 @@
                 <div class="form-grid">
                     <div class="field">
                         <label>登录账号</label>
-                        <input type="text" value="${user.username}" disabled>
+                        <input type="text" value="${fn:escapeXml(user.username)}" disabled>
                     </div>
                     <div class="field">
                         <label>角色</label>
@@ -54,8 +54,8 @@
                         <tbody>
                         <c:forEach items="${myRecords}" var="ie">
                             <tr>
-                                <td class="text-muted">${ie.orderNo}</td>
-                                <td>${ie.category}</td>
+                                <td class="text-muted">${fn:escapeXml(ie.orderNo)}</td>
+                                <td>${fn:escapeXml(ie.category)}</td>
                                 <td class="num ${ie.income ? 'money-in' : 'money-out'}">
                                     ${ie.income ? '+' : '-'}￥<fmt:formatNumber value="${ie.money}" pattern="#,##0.00"/>
                                 </td>
@@ -109,7 +109,7 @@
                 <h3>账号信息</h3>
             </div>
             <ul class="list-clean">
-                <li><span class="text-muted" style="width:80px">登录账号</span><span class="grow">${user.username}</span></li>
+                <li><span class="text-muted" style="width:80px">登录账号</span><span class="grow">${fn:escapeXml(user.username)}</span></li>
                 <li><span class="text-muted" style="width:80px">角色权限</span><span class="grow">${user.roleName}</span></li>
                 <li><span class="text-muted" style="width:80px">账号状态</span><span class="grow">${user.statusText}</span></li>
                 <li><span class="text-muted" style="width:80px">创建时间</span><span class="grow"><fmt:formatDate

@@ -77,15 +77,15 @@
                     <tbody>
                     <c:forEach items="${recentList}" var="ie">
                         <tr>
-                            <td class="text-muted">${ie.orderNo}</td>
+                            <td class="text-muted">${fn:escapeXml(ie.orderNo)}</td>
                             <td>
                                 <span class="tag ${ie.income ? 'success' : 'danger'}">${ie.typeName}</span>
                             </td>
-                            <td>${ie.category}</td>
+                            <td>${fn:escapeXml(ie.category)}</td>
                             <td class="num ${ie.income ? 'money-in' : 'money-out'}">
                                 ${ie.income ? '+' : '-'}￥<fmt:formatNumber value="${ie.money}" pattern="#,##0.00"/>
                             </td>
-                            <td>${ie.userName}</td>
+                            <td>${fn:escapeXml(ie.userName)}</td>
                             <td>
                                 <span class="tag ${ie.status == 'approved' ? 'success' : (ie.status == 'rejected' ? 'danger' : 'warn')}">${ie.statusName}</span>
                             </td>
@@ -115,8 +115,8 @@
                 <c:forEach items="${lowStockGoods}" var="g">
                     <li>
                         <span class="tag ${g.stockNum <= 0 ? 'danger' : 'warn'}">${g.stockNum <= 0 ? '缺货' : '偏低'}</span>
-                        <span class="grow">${g.name}</span>
-                        <span class="text-muted">${g.stockNum} / ${g.warnNum} ${g.unit}</span>
+                        <span class="grow">${fn:escapeXml(g.name)}</span>
+                        <span class="text-muted">${g.stockNum} / ${g.warnNum} ${fn:escapeXml(g.unit)}</span>
                     </li>
                 </c:forEach>
                 <c:if test="${empty lowStockGoods}">
@@ -136,7 +136,7 @@
                 <c:forEach items="${pendingList}" var="p">
                     <li>
                         <span class="tag warn">待审</span>
-                        <span class="grow">${p.goodsName} × ${p.quantity}</span>
+                        <span class="grow">${fn:escapeXml(p.goodsName)} × ${p.quantity}</span>
                         <span class="money">￥<fmt:formatNumber value="${p.money}" pattern="#,##0.00"/></span>
                     </li>
                 </c:forEach>

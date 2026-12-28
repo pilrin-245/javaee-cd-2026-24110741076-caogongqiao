@@ -51,8 +51,8 @@
             <c:forEach items="${users}" var="u">
                 <tr>
                     <td class="text-muted">${u.id}</td>
-                    <td>${u.username}</td>
-                    <td>${u.name}</td>
+                    <td>${fn:escapeXml(u.username)}</td>
+                    <td>${fn:escapeXml(u.name)}</td>
                     <td><span class="tag info">${u.roleName}</span></td>
                     <td>${empty u.phone ? '—' : u.phone}</td>
                     <td><span class="tag ${u.status == 1 ? 'success' : 'danger'}">${u.statusText}</span></td>
@@ -64,7 +64,7 @@
                                 <input type="hidden" name="id" value="${u.id}">
                                 <input type="hidden" name="status" value="${u.status == 1 ? 0 : 1}">
                                 <button type="submit" class="btn btn-ghost btn-sm"
-                                        data-confirm="确认${u.status == 1 ? '禁用' : '启用'}账号 ${u.username}？">
+                                        data-confirm="确认${u.status == 1 ? '禁用' : '启用'}账号 ${fn:escapeXml(u.username)}？">
                                         ${u.status == 1 ? '禁用' : '启用'}
                                 </button>
                             </form>
@@ -72,7 +72,7 @@
                                 <input type="hidden" name="action" value="resetPwd">
                                 <input type="hidden" name="id" value="${u.id}">
                                 <button type="submit" class="btn btn-danger btn-sm"
-                                        data-confirm="确认将 ${u.username} 的密码重置为 123456？">重置密码</button>
+                                        data-confirm="确认将 ${fn:escapeXml(u.username)} 的密码重置为 123456？">重置密码</button>
                             </form>
                         </c:if>
                         <c:if test="${u.admin}">

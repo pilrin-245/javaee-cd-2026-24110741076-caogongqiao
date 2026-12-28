@@ -18,9 +18,9 @@
                 <select name="goodsId" id="goodsSelect" required>
                     <option value="">请选择商品</option>
                     <c:forEach items="${goodsList}" var="g">
-                        <option value="${g.id}" data-stock="${g.stockNum}" data-unit="${g.unit}"
+                        <option value="${g.id}" data-stock="${g.stockNum}" data-unit="${fn:escapeXml(g.unit)}"
                                 ${selectedGoodsId == g.id ? 'selected' : ''}>
-                                ${g.name}（当前库存 ${g.stockNum} ${g.unit}）
+                                ${fn:escapeXml(g.name)}（当前库存 ${g.stockNum} ${fn:escapeXml(g.unit)}）
                         </option>
                     </c:forEach>
                 </select>

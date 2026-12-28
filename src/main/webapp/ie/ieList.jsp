@@ -65,18 +65,18 @@
             <tbody>
             <c:forEach items="${records}" var="ie">
                 <tr>
-                    <td class="text-muted">${ie.orderNo}</td>
+                    <td class="text-muted">${fn:escapeXml(ie.orderNo)}</td>
                     <td><span class="tag ${ie.income ? 'success' : 'danger'}">${ie.typeName}</span></td>
-                    <td>${ie.category}</td>
+                    <td>${fn:escapeXml(ie.category)}</td>
                     <td>
-                        <c:if test="${not empty ie.goodsName}">${ie.goodsName}</c:if>
+                        <c:if test="${not empty ie.goodsName}">${fn:escapeXml(ie.goodsName)}</c:if>
                         <c:if test="${not empty ie.quantity}"> × ${ie.quantity}</c:if>
                         <c:if test="${empty ie.goodsName}"><span class="text-muted">—</span></c:if>
                     </td>
                     <td class="num ${ie.income ? 'money-in' : 'money-out'}">
                         ${ie.income ? '+' : '-'}￥<fmt:formatNumber value="${ie.money}" pattern="#,##0.00"/>
                     </td>
-                    <td>${ie.userName}</td>
+                    <td>${fn:escapeXml(ie.userName)}</td>
                     <td>
                         <span class="tag ${ie.status == 'approved' ? 'success' : (ie.status == 'rejected' ? 'danger' : 'warn')}">${ie.statusName}</span>
                     </td>

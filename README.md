@@ -155,7 +155,7 @@ StoreAccountSystem
 
 | 表 | 说明 | 关键字段 |
 | --- | --- | --- |
-| `t_user` | 用户 | username、password(MD5)、role、status |
+| `t_user` | 用户 | username、password(MD5 加固定盐)、role、status |
 | `t_goods` | 商品 | price、cost_price、stock_num、warn_num |
 | `t_income_expense` | 收支单据 | order_no、type、category、money、goods_id、quantity、status、audit_* |
 | `t_stock_record` | 库存流水 | goods_id、change_num、in_out_type、source_type |
@@ -173,7 +173,7 @@ StoreAccountSystem
 4. **库存修改唯一入口**：商品库存只能通过销售出库、进货入库、手工出入库、审核回滚变更；编辑商品档案不能直接改库存。
 5. **报表口径**：营收类报表只统计 `approved` 单据；收银员看板上的金额仅统计本人经办的已通过单据。
 6. **防重复提交**：新增商品、收支、出入库、用户、系统设置、个人资料等表单均带一次性 `_token`，提交后失效；同时采用 PRG（Post-Redirect-Get）避免刷新重复入库。
-7. **登录安全**：密码 MD5 存储（初始密码 123456）；账号禁用后无法登录；Session 30 分钟超时；未登录访问自动跳转登录页。
+7. **登录安全**：密码加固定盐 MD5 存储（初始密码 123456，已知风险见 `docs/安全自查表.md`）；账号禁用后无法登录；Session 30 分钟超时；未登录访问自动跳转登录页。
 
 ---
 

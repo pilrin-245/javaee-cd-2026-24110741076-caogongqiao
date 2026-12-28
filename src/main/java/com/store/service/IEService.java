@@ -80,8 +80,11 @@ public class IEService {
             throw new BusinessException("商品不存在或已停用");
         }
         BigDecimal amount = money;
-        if (amount == null || amount.compareTo(BigDecimal.ZERO) <= 0) {
+        if (amount == null) {
+            // 金额留空时按商品单价 × 数量自动计算
             amount = goods.getPrice().multiply(BigDecimal.valueOf(quantity));
+        } else if (amount.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new BusinessException("销售金额必须大于 0");
         }
         if (amount.compareTo(BigDecimal.ZERO) <= 0) {
             throw new BusinessException("销售金额必须大于 0");
