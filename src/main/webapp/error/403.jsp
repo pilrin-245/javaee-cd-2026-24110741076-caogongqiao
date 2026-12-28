@@ -12,7 +12,7 @@
 <div class="login-card" style="text-align:center">
     <div style="font-size:46px;font-weight:700;color:#dc2626">403</div>
     <h1 style="margin-top:8px">无权访问该功能</h1>
-    <p class="text-muted">${empty denyMessage ? '当前账号角色没有访问权限，请联系管理员。' : denyMessage}</p>
+    <p class="text-muted"><c:out value="${empty denyMessage ? '当前账号角色没有访问权限，请联系管理员。' : denyMessage}"/></p>
     <a class="btn btn-primary" style="margin-top:16px;display:inline-flex" href="${ctx}/dashboard">返回首页</a>
 </div>
 </body>

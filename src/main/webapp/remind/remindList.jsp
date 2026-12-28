@@ -36,10 +36,10 @@
             <tbody>
             <c:forEach items="${lowStockGoods}" var="g">
                 <tr>
-                    <td>${g.name}</td>
-                    <td>${g.category}</td>
-                    <td class="num">${g.stockNum} ${g.unit}</td>
-                    <td class="num">${g.warnNum} ${g.unit}</td>
+                    <td>${fn:escapeXml(g.name)}</td>
+                    <td>${fn:escapeXml(g.category)}</td>
+                    <td class="num">${g.stockNum} ${fn:escapeXml(g.unit)}</td>
+                    <td class="num">${g.warnNum} ${fn:escapeXml(g.unit)}</td>
                     <td class="num">${g.warnNum - g.stockNum}</td>
                     <td>
                         <span class="tag ${g.stockNum <= 0 ? 'danger' : 'warn'}">${g.stockNum <= 0 ? '缺货' : '偏低'}</span>
@@ -83,11 +83,11 @@
             <tbody>
             <c:forEach items="${pendingList}" var="ie">
                 <tr>
-                    <td class="text-muted">${ie.orderNo}</td>
+                    <td class="text-muted">${fn:escapeXml(ie.orderNo)}</td>
                     <td><span class="tag ${ie.income ? 'success' : 'danger'}">${ie.typeName}</span></td>
-                    <td>${ie.goodsName} × ${ie.quantity}</td>
+                    <td>${fn:escapeXml(ie.goodsName)} × ${ie.quantity}</td>
                     <td class="num money-in">￥<fmt:formatNumber value="${ie.money}" pattern="#,##0.00"/></td>
-                    <td>${ie.userName}</td>
+                    <td>${fn:escapeXml(ie.userName)}</td>
                     <td class="text-muted"><fmt:formatDate value="${ie.createTime}" pattern="yyyy-MM-dd HH:mm"/></td>
                     <td>
                         <form class="inline-form" method="post" action="${ctx}/ie">
